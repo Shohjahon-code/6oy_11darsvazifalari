@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cars</title>
+  </head>
+  <body>
+    <div>
+      {% if not request.user.authenticated %}
+      <a href="{% url 'register'%}"><button>Sign Up</button></a>
+      <a href="{% url 'login'%}"><button>Log In</button></a>
+      {% else %}
+      <a href="{% url 'logout'%}"><button>Log Out</button></a>
+      {% endif %}
+    </div>
+
+    <h1><a href="{% url 'home' %}">Home {{ request.user }}</a></h1>
+
+    <h1>
+      <a href="{% url 'car_create' %}">Add Car</a>
+      <a href="{% url 'category_create' %}">Add Category</a>
+    </h1>
+
+    {% for category in categories %}
+    <h2><a href="{% url 'get_car' category.pk%}">{{ category.name }}</a></h2>
+    {% endfor %} {% for car in cars %}
+    <ul>
+      <li><strong>Name:</strong> {{ car.name }}</li>
+      <li><strong>Year:</strong> {{ car.year }}</li>
+      <li><strong>Price:</strong> {{ car.price }}</li>
+      <li><strong>Category:</strong> {{ car.category.name }}</li>
+
+      {% if car.image %}
+      <li><img src="{{ car.image.url }}" width="200px" /></li>
+      {% endif %}
+      <li>
+        <a href="{% url 'car_update' car.id %}">Update</a>
+
+        <form
+          action="{% url 'car_delete' car.id %}"
+          method="POST"
+          style="display: inline"
+        >
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    </ul>
+    <hr />
+    {% endfor %}
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>Name: {{ car.name }}</p>
+    <p>Year: {{ car.year }}</p>
+    <p>Price: {{ car.price }}</p>
+    <p>Category: {{ car.category.name }}</p>
+    {% if car.image %}
+    <img src="{{ car.image.url }}" width="300px" />
+    {% endif %}
+    <a href="{% url 'home' %}">Asosiy sahifa</a>
+  </body>
+</html>

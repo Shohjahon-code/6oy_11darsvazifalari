@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars</title>
+</head>
+<body>
+
+<h1>
+    <a href="{% url 'car_create' %}">Add Car</a> |
+    <a href="{% url 'category_create' %}">Add Category</a>
+</h1>
+
+
+<ul>
+    {% for category in categories %}
+    <li>
+        <h2>{{ category.name }}</h2>
+
+        <a href="{% url 'category_update' category.id %}">Update</a>
+
+        <form action="{% url 'category_delete' category.id %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+
+    </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+
+{% for car in cars %}
+<ul>
+    <li>Name: {{ car.name }}</li>
+    <li>Year: {{ car.year }}</li>
+    <li>Price: {{ car.price }}</li>
+    <li>Category: {{ car.category.name }}</li>
+    {% if car.image %}
+    <li><img src="{{ car.image.url }}" width="200px"></li>
+    {% endif %}
+
+    <li>
+        <a href="{% url 'car_update' car.id %}">Update</a>
+        <a href="{% url 'car_delete' car.id %}">Delete</a>
+    </li>
+</ul>
+<hr>
+{% endfor %}
+
+</body>
+</html>

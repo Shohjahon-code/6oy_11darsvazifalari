@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form method="post">
+      {% csrf_token %} 
+      
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <div class="alert alert-danger">{{ error }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+      {{ form.as_p }}
+
+      <button type="submit">Registration</button>
+
+      {% if form.errors %}
+      <div style="color: red">{{ form.errors }}</div>
+      {% endif %}
+    </form>
+  </body>
+</html>
